@@ -1,7 +1,8 @@
 """Check the Git index, including files staged but absent from the working tree."""
+
 import hashlib
-import json
 import io
+import json
 import re
 import subprocess
 from pathlib import Path, PurePosixPath
@@ -15,8 +16,23 @@ SENSITIVE = re.compile(
     rb"|(?:sk-[A-Za-z0-9_-]{20,}|gh[pousr]_[A-Za-z0-9]{20,}|github_pat_\w{30,})"
 )
 BLOCKED = {"runtime", "backups", "node_modules", ".venv", ".ssh", ".aws", "__pycache__"}
-SUFFIXES = (".sql", ".sql.gz", ".dump", ".env", ".key", ".pem", ".pfx", ".eml",
-            ".sqlite", ".sqlite3", ".log", ".cnf", ".zip", ".bak", ".db")
+SUFFIXES = (
+    ".sql",
+    ".sql.gz",
+    ".dump",
+    ".env",
+    ".key",
+    ".pem",
+    ".pfx",
+    ".eml",
+    ".sqlite",
+    ".sqlite3",
+    ".log",
+    ".cnf",
+    ".zip",
+    ".bak",
+    ".db",
+)
 
 
 def git(*args):
@@ -26,9 +42,12 @@ def git(*args):
 def check(files):
     for name, data in files.items():
         path = PurePosixPath(name.lower())
-        if (BLOCKED.intersection(path.parts) or path.name.endswith(SUFFIXES)
-                or path.name in {".npmrc", ".netrc", "admin-login.txt"}
-                or (path.name.startswith(".env") and name not in TEMPLATES)):
+        if (
+            BLOCKED.intersection(path.parts)
+            or path.name.endswith(SUFFIXES)
+            or path.name in {".npmrc", ".netrc", "admin-login.txt"}
+            or (path.name.startswith(".env") and name not in TEMPLATES)
+        ):
             yield name, "private or generated file"
         if SENSITIVE.search(data):
             yield name, "possible credential"
@@ -66,9 +85,9 @@ if __name__ == "__main__":
             raise SystemExit("Resolve conflicts or review non-regular files before release.")
         objects.append((filename.decode(), oid))
     payload = b"".join(oid + b"\n" for _, oid in objects)
-    data = io.BytesIO(subprocess.check_output(
-        ["git", "cat-file", "--batch"], cwd=ROOT, input=payload
-    ))
+    data = io.BytesIO(
+        subprocess.check_output(["git", "cat-file", "--batch"], cwd=ROOT, input=payload)
+    )
     for name, expected in objects:
         oid, kind, size = data.readline().split()
         if oid != expected or kind != b"blob":
