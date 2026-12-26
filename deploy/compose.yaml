@@ -1,0 +1,66 @@
+name: wenxiaoque
+x-app: &app
+  image: wenxiaoque-backend:${RELEASE_TAG:-local}
+  build:
+    context: ..
+    dockerfile: deploy/Dockerfile.backend
+  env_file: ../.env.cloud
+  environment:
+    DB_HOST: db
+    RUNTIME_ROOT: /app/runtime
+    DEBUG: 'false'
+  volumes:
+    - runtime:/app/runtime
+    - ../backups:/app/backups
+  depends_on:
+    db:
+      condition: service_healthy
+  restart: unless-stopped
+services:
+  db:
+    image: mysql:8.4.11
+    environment:
+      MYSQL_DATABASE: wenxiaoque
+      MYSQL_USER: wenxiaoque
+      MYSQL_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?set MYSQL_ROOT_PASSWORD}
+    command: [--character-set-server=utf8mb4, --collation-server=utf8mb4_0900_ai_ci]
+    volumes:
+      - database:/var/lib/mysql
+    healthcheck:
+      test: [CMD-SHELL, 'MYSQL_PWD="$$MYSQL_PASSWORD" mysql --user="$$MYSQL_USER" --database="$$MYSQL_DATABASE" -e "SELECT 1" >/dev/null']
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    restart: unless-stopped
+  api:
+    <<: *app
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen(urllib.request.Request('http://127.0.0.1:8000/api/v1/health/',headers={'Host':'localhost','X-Forwarded-Proto':'https'}), timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+  worker:
+    <<: *app
+    command: [python, backend/manage.py, runworker]
+    stop_grace_period: 20m
+  scheduler:
+    <<: *app
+    profiles: [schedule]
+    command: [python, backend/manage.py, runscheduler]
+  web:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.frontend
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./certs:/etc/nginx/certs:ro
+      - runtime:/app/runtime:ro
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+volumes:
+  database:
+  runtime:

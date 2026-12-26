@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180"><title>医生小鹊 · AI 与医疗</title><desc>在闻小鹊原卡通造型上增加职业服饰和姿态：白大褂 · 听诊器 · 医疗包。</desc><circle cx="90" cy="90" r="82" fill="#F3F0E8"/><g stroke="#22221F" stroke-linecap="round" stroke-linejoin="round"><path d="M78 104C64 119 42 136 23 153Q20 157 25 159C42 161 71 143 98 130Z" fill="#22221F" stroke-width="3"/>
+<path d="M31 153Q55 143 76 123" fill="none" stroke="white" stroke-width="2.5"/><path xmlns="http://www.w3.org/2000/svg" d="M85 138 81 155M105 137 111 154M76 156h12m17 0h14" fill="none" stroke-width="4" /><path xmlns="http://www.w3.org/2000/svg" d="M132 65C139 88 143 124 118 142 93 158 58 136 59 111 59 87 79 72 88 60Z" fill="#22221F" stroke-width="3" /><path xmlns="http://www.w3.org/2000/svg" d="M123 83C139 102 135 127 115 137 102 145 91 137 91 127 108 112 115 100 123 83Z" fill="#fff" stroke="none" />
+<path d="M91 76 117 79Q135 88 140 107L136 147 111 151 106 143 102 151 70 143 62 125 66 97Z" fill="white" stroke-width="3"/>
+<path d="m91 79-6 15 15 12 7-22m10-3 10 14-13 11-7-22M107 106v37" fill="none" stroke-width="2.3"/>
+<path d="M75 123h18v13H75Z" fill="#F3F0E8" stroke-width="1.8"/>
+<path d="M96 87v15q0 11 10 11t10-11V87" fill="none" stroke-width="3.4"/>
+<path d="M106 113v10q0 9 9 9h5" fill="none" stroke="#B74734" stroke-width="3.5"/>
+<circle cx="123" cy="132" r="5" fill="white" stroke-width="2.5"/>
+<path xmlns="http://www.w3.org/2000/svg" d="M132 48 163 60 134 64" fill="#22221F" stroke-width="3" /><path xmlns="http://www.w3.org/2000/svg" d="M140 58 157 60" stroke="#fff" stroke-width="1.5" /><circle xmlns="http://www.w3.org/2000/svg" cx="110" cy="54" r="28" fill="#22221F" stroke-width="3" /><path xmlns="http://www.w3.org/2000/svg" d="M92 63q9 17 27 13" fill="none" stroke="#fff" stroke-width="7" /><circle xmlns="http://www.w3.org/2000/svg" cx="120" cy="49" r="5" fill="#fff" stroke="none" /><circle xmlns="http://www.w3.org/2000/svg" cx="121.5" cy="48.5" r="2" fill="#22221F" stroke="none" />
+<path d="M71 102Q63 115 76 125L88 129 94 120 81 113" fill="white" stroke-width="3"/>
+<path d="M132 100Q146 106 146 121" fill="none" stroke-width="11"/>
+<path d="M132 100Q146 106 146 119" fill="none" stroke="white" stroke-width="7"/>
+<path d="M143 121h6" fill="none" stroke-width="5"/>
+<path d="M139 128v-7q0-3 3-3h9q3 0 3 3v7" fill="none" stroke-width="3"/>
+<rect x="128" y="126" width="39" height="30" rx="5" fill="#B74734" stroke-width="3"/>
+<path d="M147 133v15m-7-7h14" stroke="white" stroke-width="4"/>
+</g></svg>

@@ -1,0 +1,9 @@
+[Unit]
+Description=WenXiaoQue encrypted backup
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/wenxiaoque
+ExecStart=/bin/sh /opt/wenxiaoque/deploy/backup-cloud.sh

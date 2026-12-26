@@ -1,0 +1,10 @@
+[Unit]
+Description=Daily WenXiaoQue backup (Asia/Shanghai)
+
+[Timer]
+OnCalendar=*-*-* 03:30:00 Asia/Shanghai
+Persistent=true
+Unit=wenxiaoque-backup.service
+
+[Install]
+WantedBy=timers.target

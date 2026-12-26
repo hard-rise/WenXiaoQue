@@ -1,0 +1,12 @@
+FROM python:3.11-slim-bookworm
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+RUN apt-get update && apt-get install -y --no-install-recommends build-essential default-libmysqlclient-dev pkg-config && rm -rf /var/lib/apt/lists/*
+WORKDIR /app
+COPY requirements.lock requirements.lock
+RUN pip install --no-cache-dir -r requirements.lock
+COPY backend backend
+COPY third_party third_party
+RUN groupadd -g 10001 app && useradd -u 10001 -g app app && mkdir -p runtime && chown app:app runtime
+USER app
+EXPOSE 8000
+CMD ["gunicorn", "--chdir", "backend", "config.wsgi:application", "--bind", "0.0.0.0:8000", "--workers", "2", "--timeout", "60", "--access-logfile", "-"]

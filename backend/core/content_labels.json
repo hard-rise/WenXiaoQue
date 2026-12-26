@@ -1,0 +1,216 @@
+[
+  {
+    "id": "math",
+    "label": "AI 与数学",
+    "group": "field",
+    "patterns": [
+      "数学",
+      "代数",
+      "定理证明",
+      "\\bLean\\b"
+    ]
+  },
+  {
+    "id": "medicine",
+    "label": "AI 与医疗",
+    "group": "field",
+    "patterns": [
+      "医学",
+      "医疗",
+      "临床",
+      "诊断",
+      "药物",
+      "蛋白质",
+      "medical",
+      "clinical"
+    ]
+  },
+  {
+    "id": "education",
+    "label": "AI 与教育",
+    "group": "field",
+    "patterns": [
+      "教育",
+      "教学",
+      "课堂",
+      "辅导",
+      "学生学习",
+      "education",
+      "tutoring"
+    ]
+  },
+  {
+    "id": "company",
+    "label": "AI 公司与产品",
+    "group": "field",
+    "patterns": [
+      "融资",
+      "收购",
+      "(公司|OpenAI|DeepMind|Google|微软|阿里|蚂蚁|百度|DeepSeek|地平线).{0,40}(发布|推出|开源)"
+    ]
+  },
+  {
+    "id": "science",
+    "label": "AI 与其他科学",
+    "group": "field",
+    "patterns": [
+      "物理",
+      "化学",
+      "天文",
+      "材料科学",
+      "气候",
+      "physics",
+      "chemistry"
+    ]
+  },
+  {
+    "id": "industry",
+    "label": "AI 与产业应用",
+    "group": "field",
+    "patterns": [
+      "自动驾驶",
+      "制造",
+      "工业",
+      "农业",
+      "能源",
+      "芯片",
+      "机器人"
+    ]
+  },
+  {
+    "id": "computing",
+    "label": "AI 与计算机技术",
+    "group": "field",
+    "patterns": [
+      "软件",
+      "代码",
+      "算法",
+      "形式化器",
+      "决策模型",
+      "形式化验证",
+      "开源",
+      "模型评测",
+      "模型推理",
+      "software",
+      "code",
+      "algorithm"
+    ]
+  },
+  {
+    "id": "proof",
+    "label": "形式化证明",
+    "group": "focus",
+    "patterns": [
+      "形式化证明",
+      "数学证明",
+      "定理证明",
+      "证明检查",
+      "\\bLean\\b",
+      "formal proof"
+    ]
+  },
+  {
+    "id": "reasoning",
+    "label": "模型推理",
+    "group": "focus",
+    "patterns": [
+      "推理",
+      "决策模型",
+      "决策建模",
+      "reasoning"
+    ]
+  },
+  {
+    "id": "evaluation",
+    "label": "模型评测",
+    "group": "focus",
+    "patterns": [
+      "评测",
+      "基准",
+      "benchmark",
+      "能力指标"
+    ]
+  },
+  {
+    "id": "open_source",
+    "label": "开源项目",
+    "group": "focus",
+    "patterns": [
+      "开源",
+      "open.source"
+    ]
+  },
+  {
+    "id": "release",
+    "label": "产品发布",
+    "group": "focus",
+    "patterns": [
+      "(发布|推出|上线).{0,25}(模型|产品|工具|框架|芯片|平台|版本)",
+      "(模型|产品|工具|框架|芯片|平台|版本).{0,12}(发布|上线)"
+    ]
+  },
+  {
+    "id": "robotics",
+    "label": "机器人",
+    "group": "focus",
+    "patterns": [
+      "机器人",
+      "robotics"
+    ]
+  },
+  {
+    "id": "chip",
+    "label": "AI 芯片",
+    "group": "focus",
+    "patterns": [
+      "芯片",
+      "算力硬件",
+      "accelerator"
+    ]
+  },
+  {
+    "id": "diagnosis",
+    "label": "辅助诊疗",
+    "group": "focus",
+    "patterns": [
+      "辅助诊断",
+      "诊疗",
+      "医学影像",
+      "medical imaging"
+    ]
+  },
+  {
+    "id": "drug",
+    "label": "药物研发",
+    "group": "focus",
+    "patterns": [
+      "药物",
+      "药物研发",
+      "drug discovery"
+    ]
+  },
+  {
+    "id": "teaching",
+    "label": "教学应用",
+    "group": "focus",
+    "patterns": [
+      "教学",
+      "课堂",
+      "辅导",
+      "tutoring"
+    ]
+  },
+  {
+    "id": "governance",
+    "label": "政策与治理",
+    "group": "focus",
+    "patterns": [
+      "监管",
+      "政策",
+      "治理",
+      "合规",
+      "governance",
+      "regulation"
+    ]
+  }
+]
